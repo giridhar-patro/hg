@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>You & Me ❤️</title>
+
+<style>
+body {
+  margin:0;
+  font-family:'Segoe UI';
+  background:black;
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* INPUT BOX */
+.input-box {
+  position: relative;
+  display: inline-block;
+}
+
+.input-box input {
+  padding: 10px 40px 10px 10px;
+  border-radius: 10px;
+  border: none;
+}
+
+/* 👁️ TOGGLE ICON */
+.toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+/* 🔐 SHAKE ANIMATION */
+.shake {
+  animation: shake 0.4s;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+/* 🎬 UNLOCK FADE */
+.fade-out {
+  animation: fadeOut 1s forwards;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* 🔐 LOCK */
+#lockScreen {
+  position:fixed;
+  width:100%; height:100%;
+  background:black;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:5000;
+}
+
+input { padding:10px; border-radius:10px; border:none; }
+
+button {
+  padding:10px 20px;
+  background:#ff4d6d;
+  border:none;
+  color:white;
+  border-radius:20px;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+/* HEADER */
+header {
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  flex-direction:column;
+}
+
+/* 💞 GLOW NAME */
+.glow-name {
+  font-size:40px;
+  color:#ff4d6d;
+  animation:glow 2s infinite alternate;
+}
+@keyframes glow {
+  from {text-shadow:0 0 10px #ff4d6d;}
+  to {text-shadow:0 0 40px #ff4d6d;}
+}
+
+/* 🌄 PREMIUM SECTION BACKGROUND */
+section {
+  padding:100px 20px;
+  position:relative;
+
+  background-image:url("hema.jpg");
+  background-repeat: no-repeat;
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+
+  opacity:0;
+  transform:translateY(50px);
+  transition:1s;
+}
+
+section.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* 🌈 OVERLAY */
+section::before {
+  content:"";
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+
+  background:linear-gradient(
+    270deg,
+    rgba(0,0,0,0.7),
+    rgba(255,77,109,0.4),
+    rgba(0,0,0,0.7)
+  );
+
+  background-size:600% 600%;
+  animation:gradientMove 10s ease infinite;
+
+  z-index:0;
+}
+
+@keyframes gradientMove {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* CONTENT ABOVE OVERLAY */
+section * {
+  position:relative;
+  z-index:1;
+}
+
+/* CARD */
+.card {
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(10px);
+  padding:25px;
+  border-radius:20px;
+  max-width:700px;
+  margin:auto;
+}
+
+/* STORY */
+.story-line {
+  opacity:0;
+  transform:translateY(20px);
+  transition:1s;
+}
+.story-line.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+.highlight {
+  color:#ff4d6d;
+  font-weight:bold;
+}
+
+/* 💖 HEARTS */
+.heart {
+  position:fixed;
+  bottom:0;
+  color:#ff6b81;
+  z-index:10000;
+  animation:float 5s linear infinite;
+}
+@keyframes float {
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-100vh);}
+}
+
+/* 📸 MEMORIES */
+.gallery {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+}
+
+.flip-card {
+  width:220px;
+  height:280px;
+  perspective:1000px;
+  transition:0.3s;
+}
+
+.flip-inner {
+  position:relative;
+  width:100%;
+  height:100%;
+  transition:0.8s;
+  transform-style:preserve-3d;
+}
+
+.flip-card:hover .flip-inner {
+  transform:rotateY(180deg);
+}
+
+.flip-front, .flip-back {
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:15px;
+  backface-visibility:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,0.6);
+}
+
+.flip-front img {
+  width:100%;
+  height:100%;
+  border-radius:15px;
+}
+
+.flip-back {
+  background:linear-gradient(135deg,#ff4d6d,#ff758c);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transform:rotateY(180deg);
+  font-weight:bold;
+}
+
+.flip-card:hover {
+  transform:scale(1.05);
+  box-shadow:0 0 25px #ff4d6d;
+}
+
+/* 🎁 SURPRISE */
+#surprise {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+
+  /* ✅ BACKGROUND IMAGE FIX */
+  background-image: url("images/hema.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;  /* 👈 IMPORTANT */
+  
+  display: none;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+}
+button.clickhere{
+  padding: 10px 20px;
+  margin-top: 40px;
+
+}
+
+div.Ourmemories{
+   margin-top: 40px;
+}
+
+/* 💞 TEXT ANIMATION */
+.animated-text {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 2s ease forwards;
+  animation-delay: 1s;
+  line-height: 1.6;
+  font-size: 18px;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🌫️ DARK OVERLAY */
+#surprise::before {
+  content: "";
+  position: absolute;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.5);
+}
+
+/* 💎 GLASS CARD */
+/* .glass-card {
+  position: relative;
+  z-index: 1;
+
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(15px);
+
+  padding: 40px;
+  border-radius: 20px;
+
+  box-shadow: 0 0 30px rgba(255,77,109,0.6);
+} */
+
+.glass-card {
+  position: relative;
+  z-index: 1;
+
+  /* 💎 GLASS + IMAGE */
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(15px);
+
+  /* 🌄 BACKGROUND IMAGE INSIDE CARD */
+  background-image: url("images/card-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  padding: 40px;
+  border-radius: 20px;
+
+  box-shadow: 0 0 30px rgba(255,77,109,0.6);
+  color: white;
+}
+
+
+
+@keyframes zoom {
+  from {transform:scale(0.5);opacity:0;}
+  to {transform:scale(1);opacity:1;}
+}
+
+.memory-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 15px;
+  text-align: center;
+}
+
+/* TITLE */
+.memory-title {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* MAIN TEXT */
+.memory-text {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 10px 0;
+}
+
+/* DATE */
+.memory-date {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+/* ✨ GLOW EFFECT */
+.flip-card {
+  transition: 0.4s;
+}
+
+.flip-card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 30px #ff4d6d, 0 0 60px rgba(255,77,109,0.5);
+}
+
+/* ✨ GLOW EFFECT */
+.flip-card {
+  transition: 0.4s;
+}
+
+.flip-card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 30px #ff4d6d, 0 0 60px rgba(255,77,109,0.5);
+}
+
+.memory-content1 {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 15px;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* 💜 TITLE */
+.memory-title1 {
+  font-weight: bold;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+/* 💌 MAIN TEXT (OPTIMIZED FOR LONG TEXT) */
+.memory-text1 {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 10px 0;
+  overflow-y: auto;         /* 👈 scroll if text is long */
+  padding-right: 5px;
+}
+
+/* 📅 DATE */
+.memory-date1 {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 5px;
+}
+
+.birthday-quote {
+  display: block;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: normal;
+  color: #ffd1dc;
+  line-height: 1.5;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 LOCK -->
+<div id="lockScreen">
+  <h2>Enter Our Special Date ❤️</h2>
+
+  <div class="input-box">
+    <input type="password" id="pass" placeholder="Enter date">
+    <span class="toggle" onclick="togglePassword()">👁️</span>
+  </div>
+
+  <button onclick="unlock()">Enter</button>
+</div>
+
+<audio id="bgMusic" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<header>
+<h1 class="glow-name">Hema ❤️ Nani</h1>
+<p class="animated-text">
+  Every moment with you is my favorite memory,<br>
+  because being with you makes everything feel right,<br>
+  and those moments stay in my heart forever ❤️
+</p>
+</header>
+
+<!-- 💌 STORY -->
+<section>
+<div class="card">
+<h2>💌 Our Story</h2>
+
+<p class="story-line">Hema… Nani…</p>
+
+<p class="story-line">
+You are not just my <span class="highlight">best friend</span>… you are my <span class="highlight">safe place</span>.
+</p>
+
+<p class="story-line">
+From the very first day, I saw something special in you — your emotions, your honesty, your heart.
+</p>
+
+<p class="story-line">
+We went through so many ups and downs… but they made our bond <span class="highlight">stronger</span>.
+</p>
+
+<p class="story-line">
+You were always there for me… in every situation.
+</p>
+
+<p class="story-line">
+Even when I hurt you… you still stayed and understood me.
+</p>
+
+<p class="story-line">
+I’m really <span class="highlight">lucky</span> to have you.
+</p>
+
+<p class="story-line">
+You are my <span class="highlight">forever person</span> ❤️
+</p>
+
+</div>
+<div class = "Ourmemories">
+
+<h2>📸 Our Memories</h2>
+
+<div class="gallery">
+
+<div class="flip-card">
+<div class="flip-inner">
+<div class="flip-front">
+<img src="night_img.jpeg">
+</div>
+<div class="flip-back">
+  <div class="memory-content">
+    <p class="memory-title">❤️ The Day We Met</p>
+
+    <p class="memory-text">
+      I didn’t realize it then, but that moment became one of the most
+      beautiful beginnings of my life.  
+      A simple meeting that slowly turned into something unforgettable.
+    </p>
+
+    <p class="memory-date">📅 Sep 9, 2025</p>
+  </div>
+</div>
+</div>
+</div>
+
+
+<div class="flip-card">
+<div class="flip-inner">
+<div class="flip-front">
+<img src="beauty.jpeg">
+</div>
+ <div class="flip-back">
+      <div class="memory-content">
+        <p class="memory-title">🌙 Night Talks</p>
+
+        <p class="memory-text">
+          Those late night talks that slowly turned into full nights…  
+          where time didn’t matter, sleep didn’t matter…  
+          just talking to you felt enough.
+        </p>
+
+        <p class="memory-date">✨ Endless conversations</p>
+      </div>
+    </div>
+</div>
+</div>
+
+<div class="flip-card">
+<div class="flip-inner">
+<div class="flip-front">
+<img src="HEMA.jpeg">
+</div>
+<div class="flip-back">
+  <div class="memory-content1">
+
+    <p class="memory-title1">💜 A Beautiful Memory</p>
+
+    <p class="memory-text1">
+      That day at the temple felt so peaceful…  
+      and then walking with you, going shopping together made it even more special.  
+
+      I still remember how happy you looked while choosing things,  
+      especially how you kept picking purple every time…  
+      it made me smile seeing your excitement.  
+
+      And that moment when you got scared seeing the monkey…  
+      the innocence on your face was something I’ll never forget.  
+
+      Even the way you spoke about your dad, mom, sister, and brother…  
+      it showed how beautiful your heart is.  
+
+      All these little moments together became  
+      one of the most beautiful memories of my life ❤️
+    </p>
+
+    <p class="memory-date">📅 A day I’ll always cherish</p>
+
+  </div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+
+
+<button class= "clickhere" onclick="showSurprise()">🎁 Click Here</button>
+</section>
+<div>
+<!-- 🎁 SURPRISE -->
+<div id="surprise">
+  <div class="glass-card">
+    <h1>
+Happy Birthday Hema ❤️<br>
+<span class="birthday-quote">
+  You are one of the most beautiful reasons behind my smiles,  
+  and I’m truly grateful for every moment with you.
+</span>
+</h1>
+    <button onclick="closeSurprise()">Close</button>
+  </div>
+</div>
+</div>
+
+<script>
+
+/* PASSWORD */
+function unlock(){
+  let input = document.getElementById("pass");
+  let val = input.value.replace(/[-/ ]/g,"");
+
+  if(val === "25032005"){
+    input.value = "";
+
+    // 🎬 unlock animation
+    let lock = document.getElementById("lockScreen");
+    lock.classList.add("fade-out");
+
+    setTimeout(()=>{
+      lock.style.display = "none";
+      document.getElementById("bgMusic").play();
+    }, 800);
+
+  } else {
+    // 🔐 shake effect
+    input.classList.add("shake");
+    setTimeout(()=> input.classList.remove("shake"), 400);
+
+    input.value = "";
+  }
+}
+
+function togglePassword(){
+  let input = document.getElementById("pass");
+  if(input.type === "password"){
+    input.type = "text";
+  } else {
+    input.type = "password";
+  }
+}
+
+/* 💖 HEARTS */
+setInterval(()=>{
+let h=document.createElement("div");
+h.innerHTML="💖";
+h.className="heart";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(20+Math.random()*30)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+},400);
+
+/* STORY ANIMATION */
+let lines=document.querySelectorAll(".story-line");
+let i=0;
+function showLines(){
+if(i<lines.length){
+lines[i].classList.add("show");
+i++;
+setTimeout(showLines,800);
+}}
+window.onload=showLines;
+
+/* SCROLL */
+window.addEventListener("scroll",()=>{
+document.querySelectorAll("section").forEach(sec=>{
+if(sec.getBoundingClientRect().top<window.innerHeight-100){
+sec.classList.add("show");
+}});
+});
+
+/* SURPRISE */
+function showSurprise(){
+document.getElementById("surprise").style.display="flex";
+
+/* CONFETTI */
+for(let i=0;i<80;i++){
+let c=document.createElement("div");
+c.style.position="fixed";
+c.style.width="10px";
+c.style.height="10px";
+c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+c.style.left=Math.random()*100+"vw";
+c.style.top="0";
+c.style.animation="fall 3s linear";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),3000);
+}
+}
+
+function closeSurprise(){
+document.getElementById("surprise").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
